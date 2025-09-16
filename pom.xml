@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cytek</groupId>
+    <artifactId>Xbox360ISOExtract</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>Xbox 360 ISO Extract</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <junit.version>5.10.2</junit.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>21</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>21</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <executions>
+                    <execution>
+                        <id>default-cli</id>
+                        <configuration>
+                            <mainClass>cytek.xbox360isoextract/cytek.xbox360isoextract.HelloApplication</mainClass>
+                            <launcher>app</launcher>
+                            <jlinkZipName>app</jlinkZipName>
+                            <jlinkImageName>app</jlinkImageName>
+                            <noManPages>true</noManPages>
+                            <stripDebug>true</stripDebug>
+                            <noHeaderFiles>true</noHeaderFiles>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>io.github.fvarrui</groupId>
+                <artifactId>javapackager</artifactId>
+                <version>1.7.6</version>
+                <executions>
+                    <!-- Windows -->
+                    <execution>
+                        <phase>package</phase>
+                        <goals><goal>package</goal></goals>
+                        <configuration>
+                            <mainClass>cytek.xbox360isoextract.Main</mainClass>
+
+                            <name>Xbox360ISOExtract</name>
+                            <displayName>Xbox 360 ISO Extract</displayName>
+                            <version>${project.version}</version>
+
+                            <bundleJre>true</bundleJre>
+                            <jdkPath>A:\Programacion\JDKs\LibericaJDK-21-Full</jdkPath>
+                            <customizedJre>true</customizedJre>
+                            <modules>
+                                java.base,java.desktop,java.xml,
+                                javafx.base,javafx.graphics,javafx.controls,javafx.fxml,
+                                jdk.unsupported
+                            </modules>
+                            <platform>windows</platform>
+                            <generateInstaller>true</generateInstaller>
+
+                            <winConfig>
+                                <companyName>Cytek0x</companyName>
+                                <productName>Xbox 360 ISO Extract</productName>
+                                <icoFile>${project.basedir}/assets/windows/Xbox360ISOExtract.ico</icoFile>
+                            </winConfig>
+                        </configuration>
+                    </execution>
+
+                    <!-- Linux -->
+                    <execution>
+                        <id>package-linux</id>
+                        <phase>package</phase>
+                        <goals><goal>package</goal></goals>
+                        <configuration>
+                            <mainClass>cytek.xbox360isoextract.Main</mainClass>
+
+                            <name>Xbox360ISOExtract</name>
+                            <displayName>Xbox 360 ISO Extract</displayName>
+                            <version>${project.version}</version>
+
+                            <bundleJre>true</bundleJre>
+                            <jdkPath>A:\Programacion\JDKs\LibericaJDK-21-Full</jdkPath>
+                            <customizedJre>true</customizedJre>
+                            <modules>
+                                java.base,java.desktop,java.xml,
+                                javafx.base,javafx.graphics,javafx.controls,javafx.fxml,
+                                jdk.unsupported
+                            </modules>
+
+                            <platform>linux</platform>
+                            <generateInstaller>true</generateInstaller>
+                            <createZipball>false</createZipball>
+                            <createTarball>false</createTarball>
+
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Windows -->
+        <profile>
+            <id>windows</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>io.github.fvarrui</groupId>
+                        <artifactId>javapackager</artifactId>
+                        <executions>
+                            <execution>
+                                <id>package-windows</id>
+                                <phase>package</phase>
+                                <goals><goal>package</goal></goals>
+                                <configuration>
+                                    <mainClass>cytek.xbox360isoextract.Main</mainClass>
+                                    <name>Xbox360ISOExtract</name>
+                                    <displayName>Xbox 360 ISO Extract</displayName>
+                                    <version>${project.version}</version>
+
+                                    <bundleJre>true</bundleJre>
+                                    <jdkPath>A:\Programacion\JDKs\LibericaJDK-21-Full</jdkPath>
+                                    <customizedJre>true</customizedJre>
+                                    <modules>
+                                        java.base,java.desktop,java.xml,
+                                        javafx.base,javafx.graphics,javafx.controls,javafx.fxml,
+                                        jdk.unsupported
+                                    </modules>
+
+                                    <platform>windows</platform>
+                                    <generateInstaller>true</generateInstaller>
+
+                                    <winConfig>
+                                        <companyName>Cytek0x</companyName>
+                                        <productName>Xbox 360 ISO Extract</productName>
+                                        <icoFile>${project.basedir}/assets/windows/Xbox360ISOExtract.ico</icoFile>
+                                    </winConfig>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Linux -->
+        <profile>
+            <id>linux</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>io.github.fvarrui</groupId>
+                        <artifactId>javapackager</artifactId>
+                        <executions>
+                            <execution>
+                                <id>package-linux</id>
+                                <phase>package</phase>
+                                <goals><goal>package</goal></goals>
+                                <configuration>
+                                    <mainClass>cytek.xbox360isoextract.Main</mainClass>
+                                    <name>Xbox360ISOExtract</name>
+                                    <displayName>Xbox 360 ISO Extract</displayName>
+                                    <version>${project.version}</version>
+
+                                    <bundleJre>true</bundleJre>
+                                    <jdkPath>/usr/lib/jvm/jdk-21</jdkPath>
+                                    <customizedJre>true</customizedJre>
+                                    <modules>
+                                        java.base,java.desktop,java.xml,
+                                        javafx.base,javafx.graphics,javafx.controls,javafx.fxml,
+                                        jdk.unsupported
+                                    </modules>
+
+                                    <platform>linux</platform>
+                                    <generateInstaller>true</generateInstaller>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>
